@@ -1,11 +1,7 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#101e33"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>OOKM Food Lab</title></head><body>
-<header><b>OOKM <span>FITNESS</span></b><div>FOOD LAB · P0</div></header>
-<main><div class="notice"><strong>隔離示範｜零 API</strong><p>只使用你自己準備的測試相或合成素材，不准使用學生資料。圖片不會上傳。示範結果由固定資料產生，不是 AI 辨識或營養實測。</p><small id="network"></small></div>
-<section><h2>01 餐點紀錄</h2><label>選擇測試圖片（可選）<input type="file" id="photo" accept="image/*"></label><img id="preview" hidden alt="本機測試相預覽"><p id="metadata" class="muted" aria-live="polite">尚未讀取相片</p>
-<label>參考物<select id="ref"><option value="none">無</option><option value="plate">已知碟直徑</option><option value="card">空白標準尺寸卡</option></select></label>
-<label>尺寸（mm，卡片寬度或碟直徑）<input id="refWidth" type="number" min="1" max="1000" placeholder="例：240 或 85.6"></label>
-<label>測試餐型（由你指定，不是 AI 選擇）<select id="fixture"><option value="rice">雞胸飯（合成）</option><option value="noodles">炒麵（合成）</option><option value="drink">飲品（合成）</option></select></label>
-<div class="buttons"><button id="queue">加入本機 Mock 佇列</button><button class="secondary" id="process">處理佇列（本機）</button></div><p id="status" role="status"></p></section>
-<section><h2>02 今日已確認總量</h2><label>紀錄日期<input type="date" id="day"></label><div id="totals" class="totals"></div><p class="muted">只計確認餐點。示範營養密度並非正式資料庫；未確認、未知配方不可當成精確營養。</p></section>
-<section><h2>03 佇列及估算修正</h2><div id="meals"></div><div class="buttons"><button class="secondary" id="export">匯出本機 JSON（不含相片）</button><button class="danger" id="clear">清除全部測試紀錄</button></div></section></main>
+<header><b>OOKM <span>FITNESS</span></b><div>FOOD LAB · P1</div></header>
+<main><div class="notice"><strong id="mode">合成模擬｜零 API</strong><p id="disclaimer">相片只留在本機。以下結果係固定合成餐單，並非 AI 辨認，亦非真實營養。只用合成測試素材，勿上載學生相片。</p><small id="network"></small></div>
+<section><h2>影低你嘅一餐</h2><p>影相或選擇一張相，系統自動處理，完成後可以修改。</p><div class="buttons"><label class="upload">📷 影相<input type="file" id="camera" accept="image/*" capture="environment"></label><label class="upload secondary">選相<input type="file" id="photo" accept="image/*"></label></div><button id="sample" class="secondary">試用合成餐相</button><p id="status" role="status"></p></section>
+<section><h2>今日總量 <small>估算，非精確實測</small></h2><label>日期<input type="date" id="day"></label><div id="totals" class="totals"></div><p id="summary" class="muted"></p></section>
+<section><h2>餐點紀錄</h2><div id="meals"></div><div class="buttons"><button class="secondary" id="export">匯出 JSON（無相片）</button><button class="danger" id="clear">清除本機紀錄</button></div></section></main>
 <script type="module" src="src/app.mjs"></script></body></html>
