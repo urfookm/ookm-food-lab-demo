@@ -1,0 +1,8 @@
+// Synthetic nutrient values per 100 g. NOT a food composition database.
+export const FOOD={rice:{label:'熟白飯',kcal:130,p:2.7,c:28,f:.3},chicken:{label:'熟雞胸',kcal:165,p:31,c:0,f:3.6},veg:{label:'熟蔬菜',kcal:35,p:2,c:6,f:.4},noodles:{label:'熟麵',kcal:140,p:4,c:27,f:2},oil:{label:'油（示範假設）',kcal:900,p:0,c:0,f:100},drink:{label:'含糖飲品（示範）',kcal:40,p:0,c:10,f:0}};
+const FIX={rice:[['rice',150,100,200],['chicken',120,80,160],['veg',80,40,120]],noodles:[['noodles',220,150,300],['oil',12,0,25]],drink:[['drink',250,180,330]]};
+export const fixture = key=>FIX[key].map(([foodId,grams,low,high])=>({foodId,grams,low,high,source:'synthetic fixture'}));
+export function calculate(items){return items.reduce((sum,i)=>{if(!Number.isFinite(i.grams)||i.grams<0||!Object.hasOwn(FOOD,i.foodId))throw new Error('invalid amount or food');for(const k of ['kcal','p','c','f'])sum[k]+=FOOD[i.foodId][k]*i.grams/100;return sum;},{kcal:0,p:0,c:0,f:0});}
+export const dayTotal=(meals,day)=>calculate(meals.filter(m=>m.day===day&&m.state==='confirmed').flatMap(m=>m.confirmedItems));
+export function mockProcess(m){if(m.state!=='queued')return m;return {...m,state:'ready',analysis:{version:'fixture-v1',model:'mock-no-ai',items:fixture(m.fixture),createdAt:new Date().toISOString()}};}
+export function confirmMeal(m,items){if(!['ready','confirmed'].includes(m.state))throw Error('not ready');calculate(items);return {...m,state:'confirmed',revision:m.revision+1,confirmedItems:items.map(i=>({...i})),revisions:[...(m.revisions||[]),{at:new Date().toISOString(),before:m.confirmedItems??m.analysis.items,after:items,source:'user correction'}]};}
